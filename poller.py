@@ -1,29 +1,42 @@
 import requests
-from prometheus_client import CollectorRegistry, Gauge, push_to_gateway
+from datetime import datetime
 
-API_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-PUSHGATEWAY_URL = "https://<your-prometheus-pushgateway-endpoint>"
+API_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
 
 def main():
-    registry = CollectorRegistry()
-    status_metric = Gauge('espn_match_status', 'Match status', ['match'], registry=registry)
-    score_metric = Gauge('espn_match_score', 'Match score', ['match', 'team'], registry=registry)
 
     resp = requests.get(API_URL)
     data = resp.json()
 
+    print('--------------------------------')
+
     for event in data['events']:
-        comp = event['competitions'][0]
-        teams = comp['competitors']
-        match_name = f"{teams[0]['team']['displayName']} vs {teams[1]['team']['displayName']}"
-        status = event['status']['type']['name']  # e.g., STATUS_IN_PROGRESS
-        status_val = {"STATUS_SCHEDULED": 0, "STATUS_IN_PROGRESS": 1, "STATUS_FINAL": 2}.get(status, -1)
+        
+        name_of_match = event['name']
+        
+        # Assign variables
+        match_name = event['name']
+        match_date = event['date'].split('T')[0]
+        
+        # Parse the UTC timestamp and convert to local timezone
+        utc_time = datetime.fromisoformat(event['date'].replace('Z', '+00:00'))
+        match_time = utc_time.astimezone().strftime('%I:%M %p')
+        status = event['competitions'][0]['status']['type']['description']
+        home_team = event['competitions'][0]['competitors'][0]['team']['name']
+        away_team = event['competitions'][0]['competitors'][1]['team']['name']
+        current_score_home = event['competitions'][0]['competitors'][0]['score']
+        current_score_away = event['competitions'][0]['competitors'][1]['score']
 
-        status_metric.labels(match=match_name).set(status_val)
-        for t in teams:
-            score_metric.labels(match=match_name, team=t['team']['displayName']).set(int(t['score']))
+        # Print organized information
+        print(f"Match: {match_name}")
+        print(f"Date: {match_date}")
+        print(f"Time: {match_time}")
+        print(f"Status: {status}")
+        print(f"Current Score: {home_team} {current_score_home} - {current_score_away} {away_team}")
+        print('--------------------------------')
 
-    push_to_gateway(PUSHGATEWAY_URL, job='espn_scores', registry=registry)
+
+  
 
 if __name__ == "__main__":
     main()
