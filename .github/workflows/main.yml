@@ -20,6 +20,24 @@ jobs:
         username: ${{ secrets.EC2_USERNAME }}
         key: ${{ secrets.EC2_SSH_KEY }}
         script: |
+          set -e
+
+          echo "=== Checking and installing Docker if missing ==="
+          if ! command -v docker &> /dev/null
+          then
+            echo "Docker not found. Installing.."
+            sudo apt-get update -y
+            sudo apt-get install -y docker.io
+            sudo systemctl start docker
+            sudo systemctl enable docker
+            sudo usermod -aG $USER docker
+            echo "Docker installed successfully."
+          else
+            echo "Docker already installed."
+          fi
+
+          docker --version
+
           # Navigate to project directory
           cd /home/ubuntu/premier-league-status || exit 1
           
@@ -35,3 +53,5 @@ jobs:
           # # Restart the systemd service
           # sudo systemctl restart premier-league-poller
           # sudo systemctl status premier-league-poller
+
+          
