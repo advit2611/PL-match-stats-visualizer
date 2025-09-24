@@ -21,11 +21,23 @@ jobs:
         key: ${{ secrets.EC2_SSH_KEY }}
         script: |
 
-          # Navigate to project directory
-          cd /home/ubuntu/premier-league-status || exit 1
+          # Check if directory exists, create if it doesn't, then navigate
+          if [ ! -d "/home/ubuntu/premier-league-status" ]; then
+            echo "Directory doesn't exist, creating it..."
+            mkdir -p /home/ubuntu/premier-league-status
+          fi
           
-          # Pull latest changes
-          git pull origin main
+          # Navigate to project directory
+          cd /home/ubuntu/premier-league-status
+          
+          # Check if git repo exists, clone if it doesn't
+          if [ ! -d ".git" ]; then
+            echo "Git repository doesn't exist, cloning..."
+            git clone https://github.com/advit/premier-league-status.git .
+          else
+            echo "Git repository exists, pulling latest changes..."
+            git pull origin main
+          fi
           
           # Install/update dependencies
           pip3 install -r requirements.txt
