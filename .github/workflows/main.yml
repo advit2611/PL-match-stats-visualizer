@@ -71,8 +71,11 @@ jobs:
           # Running poller.py
           python3 poller.py > results.txt
           
-          # # Restart the systemd 
-          # sudo systemctl restart premier-league-poller
-          # sudo systemctl status premier-league-poller
+          # Check if script ran successfully
+          if [ $? -eq 0 ]; then
+            echo "✅ Script ran successfully! Results saved to results.txt"
+          else
+            echo "❌ Script failed with exit code $?"
+          fi
 
           
