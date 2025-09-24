@@ -33,7 +33,7 @@ jobs:
           # Check if git repo exists, clone if it doesn't
           if [ ! -d ".git" ]; then
             echo "Git repository doesn't exist, cloning..."
-            git clone https://github.com/advit/premier-league-status.git .
+            git clone https://github.com/advit2611/premier-league-status.git .
           else
             echo "Git repository exists, pulling latest changes..."
             git pull origin main
