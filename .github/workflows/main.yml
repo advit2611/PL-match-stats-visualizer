@@ -21,6 +21,10 @@ jobs:
         key: ${{ secrets.EC2_SSH_KEY }}
         script: |
 
+          # Configure git credentials
+          git config --global credential.helper store
+          echo "https://${{ secrets.GITHUB_TOKEN }}@github.com" > ~/.git-credentials
+
           # Check and install Python3 if not present
           if ! command -v python3 &> /dev/null; then
             echo "Python3 not found, installing..."
@@ -54,7 +58,7 @@ jobs:
             # Go up one level, remove directory, recreate and clone
             cd ..
             rm -rf premier-league-status
-            git clone https://github.com/advit2611/premier-league-status.git premier-league-status
+            git clone git@github.com:advit2611/premier-league-status.git premier-league-status
             cd premier-league-status
           else
             echo "Git repository exists, pulling latest changes..."
