@@ -22,8 +22,8 @@ jobs:
         script: |
 
           # Configure git credentials
-          git config --global credential.helper store
-          echo "https://${{ secrets.GITHUB_TOKEN }}@github.com" > ~/.git-credentials
+          # git config --global credential.helper store
+          # echo "https://${{ secrets.GITHUB_TOKEN }}@github.com" > ~/.git-credentials
 
           # Check and install Python3 if not present
           if ! command -v python3 &> /dev/null; then
