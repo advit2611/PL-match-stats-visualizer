@@ -1,4 +1,6 @@
-﻿# premier-league-status
+﻿# Premier League Status
+
+A Python application that fetches and displays current Premier League match information using the ESPN API. This project includes automated deployment to EC2 using GitHub Actions.
 
 <img width="1172" height="617" alt="dag-for-premier-league-export-9-3-2025-10_22_11-AM" src="https://github.com/user-attachments/assets/d92163e8-3179-4509-91c4-ea239f1953b3" />
 
