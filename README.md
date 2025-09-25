@@ -9,7 +9,7 @@ A Python application that fetches and displays current Premier League match info
 2. Check for Public IP from AWS console
 3. Paste the Public IP into `EC2_HOST` secret variable in github repo actions settings
 4. Make sure EC2 key pair name is same as the ssh key
-5. If starting new instance run `ssh-keygen -t ed25519 -C "advit214@gmail.com"` to generate a key
+5. If starting new instance run `ssh-keygen -t ed25519 -C "advit214@gmail.com"` to generate a key inside the EC2 instance.
 6. Copy the public key by running `cat ~/.ssh/id_ed25519.pub`
 7. Paste the public key into SSH keys in github account by generation new SSH key to connect EC2 to github to clone repo
 8. Make sure to clone with ssh rather than http as `git clone git@github.com:advit2611/premier-league-status.git`
