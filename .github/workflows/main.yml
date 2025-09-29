@@ -60,7 +60,13 @@ jobs:
             echo "Git repository exists, pulling latest changes..."
             git pull origin main
           fi
-          
+
+          # Creating Virtual Enviornment
+          python3 -m venv venv
+
+          # Activate virtual environment
+          source venv/bin/activate
+
           # Install/update dependencies
           pip3 install -r requirements.txt
 

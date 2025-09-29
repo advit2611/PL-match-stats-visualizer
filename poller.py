@@ -1,9 +1,34 @@
 import requests
 from datetime import datetime
+from prometheus_client import CollectorRegistry, Gauge, push_to_gateway
+import os
 
 API_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
 
+# Prometheus configuration
+PUSHGATEWAY_URL = os.getenv('PUSHGATEWAY_URL', 'http://localhost:9091')
+JOB_NAME = 'premier_league_stats'
+
 def main():
+    # Create a new registry for this push
+    registry = CollectorRegistry()
+    
+    # Define Prometheus metrics
+    match_score_home = Gauge('premier_league_match_score_home', 'Home team score', 
+                            ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                            registry=registry)
+    
+    match_score_away = Gauge('premier_league_match_score_away', 'Away team score', 
+                            ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                            registry=registry)
+    
+    match_status = Gauge('premier_league_match_status', 'Match status (1=live, 0=finished/scheduled)', 
+                        ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                        registry=registry)
+    
+    match_timestamp = Gauge('premier_league_match_timestamp', 'Match timestamp', 
+                           ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                           registry=registry)
 
     resp = requests.get(API_URL)
     data = resp.json()
@@ -34,6 +59,49 @@ def main():
         print(f"Status: {status}")
         print(f"Current Score: {home_team} {current_score_home} - {current_score_away} {away_team}")
         print('--------------------------------')
+        
+        # Set Prometheus metrics
+        match_score_home.labels(
+            match_name=match_name,
+            home_team=home_team,
+            away_team=away_team,
+            match_date=match_date,
+            status=status
+        ).set(current_score_home)
+        
+        match_score_away.labels(
+            match_name=match_name,
+            home_team=home_team,
+            away_team=away_team,
+            match_date=match_date,
+            status=status
+        ).set(current_score_away)
+        
+        # Set status metric (1 for live matches, 0 for finished/scheduled)
+        status_value = 1 if status.lower() in ['in progress', 'live'] else 0
+        match_status.labels(
+            match_name=match_name,
+            home_team=home_team,
+            away_team=away_team,
+            match_date=match_date,
+            status=status
+        ).set(status_value)
+        
+        # Set timestamp metric
+        match_timestamp.labels(
+            match_name=match_name,
+            home_team=home_team,
+            away_team=away_team,
+            match_date=match_date,
+            status=status
+        ).set(utc_time.timestamp())
+    
+    # Push metrics to Pushgateway
+    try:
+        push_to_gateway(PUSHGATEWAY_URL, job=JOB_NAME, registry=registry)
+        print(f"Successfully pushed metrics to Pushgateway at {PUSHGATEWAY_URL}")
+    except Exception as e:
+        print(f"Failed to push metrics to Pushgateway: {e}")
 
 
   
