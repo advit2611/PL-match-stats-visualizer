@@ -2,7 +2,8 @@
 
 A Python application that fetches and displays current Premier League match information using the ESPN API. This project includes automated deployment to EC2 using GitHub Actions.
 
-<img width="1022" height="810" alt="image" src="https://github.com/user-attachments/assets/1bc1cd22-b42f-4332-baac-0cd3facd8669" />
+<img width="2520" height="1132" alt="image" src="https://github.com/user-attachments/assets/8a83ec18-8983-44d8-a5d4-896a8264759f" />
+
 
 ### Steps to setup:
 1. Start EC2 Instance
@@ -15,5 +16,6 @@ A Python application that fetches and displays current Premier League match info
 8. Make sure to clone with ssh rather than http as `git clone git@github.com:advit2611/premier-league-status.git`
 9. Test with `ssh -T git@github.com`
 10. Run workflow or push any code to trigger github action workflow
+
 
 
