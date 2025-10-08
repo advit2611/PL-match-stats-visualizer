@@ -4,6 +4,68 @@ A Python application that fetches and displays current Premier League match info
 
 <img width="2520" height="1132" alt="image" src="https://github.com/user-attachments/assets/8a83ec18-8983-44d8-a5d4-896a8264759f" />
 
+## Docker Compose Setup
+
+This project includes a Docker Compose configuration for easy local development and monitoring setup.
+
+### Included Services
+
+The Docker Compose setup includes the following services:
+
+- **Prometheus** (`prom/prometheus:latest`): Metrics collection and storage
+  - Port: `9090`
+  - Configuration: Uses `prometheus.yml` for scraping configuration
+  - Data retention: 1 hour (configurable)
+
+- **Pushgateway** (`prom/pushgateway:latest`): Receives metrics from the Python poller
+  - Port: `9091`
+  - Used by the poller to push Premier League match metrics
+
+- **Grafana** (`grafana/grafana:latest`): Visualization and dashboard
+  - Port: `3000`
+  - Persistent storage for dashboards and configurations
+
+### How to Run with Docker Compose
+
+1. **Start the monitoring stack inside the root of the Repo**
+   ```bash
+   docker-compose up -d
+   ```
+
+2. **Run the Premier League poller in Virtual enviornment**
+   ```bash
+   source venv/bin/activate
+   
+   # Run the poller (it will push metrics to Pushgateway)
+   python poller.py
+   ```
+
+3. **Access the services:**
+   - **Prometheus**: http://localhost:9090
+   - **Pushgateway**: http://localhost:9091
+   - **Grafana**: http://localhost:3000 (default login: admin/admin)
+
+4. **Stop the services:**
+   ```bash
+   docker-compose down
+   ```
+
+### Environment Variables
+
+The poller uses the following environment variable:
+- `PUSHGATEWAY_URL`: URL of the Pushgateway (defaults to `http://localhost:9091`)
+
+### Metrics Collected
+
+The application collects the following Premier League metrics:
+- `premier_league_match_score_home`: Home team score
+- `premier_league_match_score_away`: Away team score  
+- `premier_league_match_status`: Match status (1=live, 0=finished/scheduled)
+- `premier_league_match_timestamp`: Match timestamp
+
+All metrics include labels: `match_name`, `home_team`, `away_team`, `match_date`, `status`, `display_clock`
+
+## EC2 Deployment Setup
 
 ### Steps to setup:
 1. Start EC2 Instance
