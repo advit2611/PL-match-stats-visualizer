@@ -83,8 +83,13 @@ All metrics include labels: `match_name`, `home_team`, `away_team`, `match_date`
 
 <img width="2553" height="973" alt="image" src="https://github.com/user-attachments/assets/9f5ad956-9274-46a7-9257-5917c51e32a5" />
 
+### Prometheus Query
+
+<img width="2558" height="905" alt="image" src="https://github.com/user-attachments/assets/7ebcc484-4dd2-4ab1-abfa-f61f092a4a58" />
+
 ### Live Dahboard updates in realtime
 
 <img width="2559" height="1239" alt="image" src="https://github.com/user-attachments/assets/a4f29a02-2a1d-4087-8298-c4feb76dbe3f" />
+
 
 
