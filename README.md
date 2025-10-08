@@ -17,8 +17,12 @@ A Python application that fetches and displays current Premier League match info
 9. Test with `ssh -T git@github.com`
 10. Run workflow or push any code to trigger github action workflow
 
+### Prometheus gateway tracks metrics
+
+<img width="2553" height="973" alt="image" src="https://github.com/user-attachments/assets/9f5ad956-9274-46a7-9257-5917c51e32a5" />
 
 ### Live Dahboard updates in realtime
 
 <img width="2559" height="1239" alt="image" src="https://github.com/user-attachments/assets/a4f29a02-2a1d-4087-8298-c4feb76dbe3f" />
+
 
