@@ -18,4 +18,7 @@ A Python application that fetches and displays current Premier League match info
 10. Run workflow or push any code to trigger github action workflow
 
 
+### Live Dahboard updates in realtime
+
+<img width="2559" height="1239" alt="image" src="https://github.com/user-attachments/assets/a4f29a02-2a1d-4087-8298-c4feb76dbe3f" />
 
