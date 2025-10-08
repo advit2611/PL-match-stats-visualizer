@@ -15,19 +15,19 @@ def main():
     
     # Define Prometheus metrics
     match_score_home = Gauge('premier_league_match_score_home', 'Home team score', 
-                            ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                            ['match_name', 'home_team', 'away_team', 'match_date', 'status', 'display_clock'], 
                             registry=registry)
     
     match_score_away = Gauge('premier_league_match_score_away', 'Away team score', 
-                            ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                            ['match_name', 'home_team', 'away_team', 'match_date', 'status', 'display_clock'], 
                             registry=registry)
     
     match_status = Gauge('premier_league_match_status', 'Match status (1=live, 0=finished/scheduled)', 
-                        ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                        ['match_name', 'home_team', 'away_team', 'match_date', 'status', 'display_clock'], 
                         registry=registry)
     
     match_timestamp = Gauge('premier_league_match_timestamp', 'Match timestamp', 
-                           ['match_name', 'home_team', 'away_team', 'match_date', 'status'], 
+                           ['match_name', 'home_team', 'away_team', 'match_date', 'status', 'display_clock'], 
                            registry=registry)
 
     resp = requests.get(API_URL)
@@ -47,6 +47,7 @@ def main():
         utc_time = datetime.fromisoformat(event['date'].replace('Z', '+00:00'))
         match_time = utc_time.astimezone().strftime('%I:%M %p')
         status = event['competitions'][0]['status']['type']['description']
+        display_clock = event['competitions'][0]['status'].get('displayClock', '0: 00')
         home_team = event['competitions'][0]['competitors'][0]['team']['name']
         away_team = event['competitions'][0]['competitors'][1]['team']['name']
         current_score_home = event['competitions'][0]['competitors'][0]['score']
@@ -57,6 +58,7 @@ def main():
         print(f"Date: {match_date}")
         print(f"Time: {match_time}")
         print(f"Status: {status}")
+        print(f"Display Clock: {display_clock}")
         print(f"Current Score: {home_team} {current_score_home} - {current_score_away} {away_team}")
         print('--------------------------------')
         
@@ -66,7 +68,8 @@ def main():
             home_team=home_team,
             away_team=away_team,
             match_date=match_date,
-            status=status
+            status=status,
+            display_clock=display_clock
         ).set(current_score_home)
         
         match_score_away.labels(
@@ -74,7 +77,8 @@ def main():
             home_team=home_team,
             away_team=away_team,
             match_date=match_date,
-            status=status
+            status=status,
+            display_clock=display_clock
         ).set(current_score_away)
         
         # Set status metric (1 for live matches, 0 for finished/scheduled)
@@ -84,7 +88,8 @@ def main():
             home_team=home_team,
             away_team=away_team,
             match_date=match_date,
-            status=status
+            status=status,
+            display_clock=display_clock
         ).set(status_value)
         
         # Set timestamp metric
@@ -93,7 +98,8 @@ def main():
             home_team=home_team,
             away_team=away_team,
             match_date=match_date,
-            status=status
+            status=status,
+            display_clock=display_clock
         ).set(utc_time.timestamp())
     
     # Push metrics to Pushgateway
