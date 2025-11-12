@@ -1,5 +1,7 @@
 ﻿# Premier League Status
 
+A side project to test and blend things I have been learning into something I love which is watching football or for americans soccer each weekend.
+
 A Python application that fetches and displays current Premier League match information using the ESPN API. This project includes automated deployment to EC2 using GitHub Actions.
 
 <img width="2520" height="1132" alt="image" src="https://github.com/user-attachments/assets/8a83ec18-8983-44d8-a5d4-896a8264759f" />
@@ -90,6 +92,7 @@ All metrics include labels: `match_name`, `home_team`, `away_team`, `match_date`
 ### Live Dahboard updates in realtime
 
 <img width="2559" height="1239" alt="image" src="https://github.com/user-attachments/assets/a4f29a02-2a1d-4087-8298-c4feb76dbe3f" />
+
 
 
 
